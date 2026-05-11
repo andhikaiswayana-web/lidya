@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu</title>
+    <style>
+        body {
+            background-color: #ffdde1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 80px;
+            animation: beat .6s infinite alternate;
+            transform-origin: center;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        h1 { color: #d63031; }
+        p { color: #636e72; font-size: 1.2rem; }
+
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #btnYes { background-color: #ff7675; color: white; }
+        #btnNo { background-color: #fab1a0; color: white; position: relative; }
+
+        #btnYes:hover { background-color: #d63031; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Mau Maafin Aku Gak?</h1>
+        <p>Kalau nggak mau, tombolnya bakal lari terus!</p>
+        
+        <div class="btn-group">
+            <button id="btnYes" onclick="celebrate()">Mau</button>
+            <button id="btnNo" onmouseover="moveButton()">Nggak!</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            alert('Yeay! Makasih sayang ❤️ Langsung chat aku ya!');
+            document.querySelector('h1').innerText = "I Love You So Much! ❤️";
+            document.querySelector('.heart').style.animationDuration = '0.2s';
+        }
+    </script>
+
+</body>
+</html>
